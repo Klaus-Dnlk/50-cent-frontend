@@ -20,6 +20,7 @@
     "react-login-github": "^1.0.8",
     "react-query": "^3.39.1",
     "react-router-dom": "^6.3.0",
+    "recharts": "^2.15.4",
     "recoil": "^0.7.3-alpha.2",
     "styled-components": "^5.3.5",
     "yup": "^0.32.11",
@@ -115,6 +116,7 @@
     "start": "node scripts/start.js",
     "build": "node scripts/build.js",
     "test": "node scripts/test.js --watchAll=false",
+    "test:coverage": "node scripts/test.js --coverage --watchAll=false",
     "eslint": "eslint -c ./.eslintrc.json \"**/*.{tsx,ts,js,jsx}\"",
     "eslint-fix": "eslint -c ./.eslintrc.json \"**/*.{tsx,ts,js,jsx}\" --fix",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx}\"",
@@ -146,6 +148,14 @@
       "src/**/*.{js,jsx,ts,tsx}",
       "!src/**/*.d.ts"
     ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 20,
+        "functions": 20,
+        "lines": 25,
+        "statements": 25
+      }
+    },
     "setupFiles": [
       "react-app-polyfill/jsdom"
     ],

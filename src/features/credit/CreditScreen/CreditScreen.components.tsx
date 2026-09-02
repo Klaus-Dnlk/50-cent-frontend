@@ -3,6 +3,8 @@ import { useFormik } from 'formik';
 import { CreditForm } from './CreditScreen.types';
 import { Api } from '@/api';
 import { CreditFormValidationSchema } from './CreditScreen.validation';
+import { CreditTermsChart } from '@/components/CreditTermsChart';
+import { logger } from '@/utils/logger';
 import {
   CreditFormContainer,
   CreditFormStyled,
@@ -29,6 +31,11 @@ export const CreditScreen = () => {
     validateOnChange: false,
     async onSubmit(values) {
       try {
+        logger.info('Creating credit', {
+          creditSum: Number(values.creditSum),
+          creditTerm: Number(values.creditTerm),
+          creditRate: Number(values.creditRate),
+        });
         const response = await Api.createCredit({
           creditSum: Number(values.creditSum),
           creditTitle: values.creditTitle,
@@ -37,10 +44,11 @@ export const CreditScreen = () => {
           creditRate: Number(values.creditRate),
         });
         if (response.Loan === 'created') {
+          logger.info('Credit created successfully');
           message.success('Credit has been created.');
         }
       } catch (error) {
-        console.log('error', error);
+        logger.captureException(error, { action: 'createCredit' });
         message.error('Error creating credit');
       }
     },
@@ -49,6 +57,7 @@ export const CreditScreen = () => {
   return (
     <Layout>
       <CreditFormContainer>
+        <CreditTermsChart />
         <StepsContainer>
           <Steps size="small" current={1}>
             <Step title="Відіслати документи" />

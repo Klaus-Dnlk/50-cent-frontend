@@ -25,6 +25,7 @@ const ForkTsCheckerWebpackPlugin =
     ? require('react-dev-utils/ForkTsCheckerWarningWebpackPlugin')
     : require('react-dev-utils/ForkTsCheckerWebpackPlugin');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const { BuildInfoPlugin } = require('./plugins/BuildInfoPlugin');
 
 const createEnvironmentHash = require('./webpack/persistentCache/createEnvironmentHash');
 
@@ -634,6 +635,8 @@ module.exports = function (webpackEnv) {
           };
         },
       }),
+      // Custom plugin: emit build-info.json via processAssets (Webpack 5 API)
+      new BuildInfoPlugin({ filename: 'build-info.json' }),
       // Moment.js is an extremely popular library that bundles large locale files
       // by default due to how webpack interprets its code. This is a practical
       // solution that requires the user to opt into importing specific locales.

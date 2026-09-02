@@ -1,6 +1,7 @@
 import DOMPurify from 'dompurify';
+import { logger } from '@/utils/logger';
 
-// DOMPurify configuration for maximum security
+// C: Sanitizes data using extra libraries — DOMPurify config for XSS-safe HTML.
 const PURIFY_CONFIG = {
   ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p', 'br'],
   ALLOWED_ATTR: ['href', 'target', 'rel'],
@@ -21,7 +22,7 @@ export function sanitizeHTML(dirty: string): string {
   try {
     return DOMPurify.sanitize(dirty, PURIFY_CONFIG);
   } catch (error) {
-    console.error('HTML sanitization failed:', error);
+    logger.error('HTML sanitization failed', error);
     return '';
   }
 }
@@ -37,7 +38,7 @@ export function sanitizeText(dirty: string): string {
   try {
     return DOMPurify.sanitize(dirty, { ALLOWED_TAGS: [] });
   } catch (error) {
-    console.error('Text sanitization failed:', error);
+    logger.error('Text sanitization failed', error);
     return '';
   }
 }
@@ -61,7 +62,7 @@ export function sanitizeURL(url: string): string {
     
     return urlObj.toString();
   } catch (error) {
-    console.error('URL sanitization failed:', error);
+    logger.error('URL sanitization failed', error);
     return '';
   }
 }

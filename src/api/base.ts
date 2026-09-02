@@ -2,6 +2,7 @@ import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 import { appStorage } from '@/services/appStorage';
 import { csrfProtection } from '@/utils/security';
 import { InputSanitizer } from '@/utils/security';
+import { logger } from '@/utils/logger';
 
 export type GetApiFunc = () => Promise<AxiosInstance>;
 
@@ -38,6 +39,7 @@ export function createAxiosInstance({
       return config;
     },
     (error) => {
+      logger.error('API request failed', error);
       return Promise.reject(error);
     }
   );
@@ -48,8 +50,17 @@ export function createAxiosInstance({
     },
     (error) => {
       if (error.response?.status === 401) {
+        logger.warn('Unauthorized — clearing token and redirecting to login', {
+          status: 401,
+          url: error.config?.url,
+        });
         appStorage.removeApiToken();
         window.location.href = '/login';
+      } else {
+        logger.error('API response error', error, {
+          status: error.response?.status,
+          url: error.config?.url,
+        });
       }
       
       return Promise.reject(error);
